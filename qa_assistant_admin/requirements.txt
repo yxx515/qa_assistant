@@ -1,0 +1,21 @@
+# Minio对象存储客户端
+minio==7.2.20
+
+# Milvus向量数据库客户端
+pymilvus==2.6.7
+
+# MongoDB客户端（读取 docstore 中的文档详情）
+pymongo==4.18.1
+
+# 环境变量管理
+python-dotenv==1.2.1
+
+# 日期处理
+pytz==2025.2
+
+# FastAPI Web框架
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+jinja2==3.1.6
+python-multipart==0.0.20
+itsdangerous==2.2.0

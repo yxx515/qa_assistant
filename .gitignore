@@ -1,0 +1,32 @@
+# IDE
+.idea/
+.vscode/
+
+# 工具生成
+.workbuddy/
+
+# Python
+__pycache__/
+*.pyc
+
+# 环境变量（各子项目 + compose）
+.env
+
+# 容器数据卷（compose 默认落盘位置）
+volumes/
+
+# 日志
+log/
+*.log
+
+# 临时文件
+.commit_msg.txt
+
+# 临时调试脚本与输出（下划线开头）
+_*.py
+_*.js
+_*.txt
+
+# 运行时存储
+qa_assistant_index/storage/
+messages.db

@@ -1,0 +1,27 @@
+# Minio对象存储客户端
+minio==7.2.20
+
+# Milvus向量数据库客户端
+pymilvus==2.6.7
+
+# OpenAI API客户端（用于embedding）
+openai==2.11.0
+
+# 环境变量管理
+python-dotenv==1.2.1
+
+# llama-index相关依赖
+llama-index-core==0.14.24
+llama-index-readers-file==0.7.0
+llama-index-embeddings-openai==0.7.0
+llama-index-llms-openai==0.7.10
+llama-index-llms-openai-like==0.8.0
+python-docx==1.2.0
+
+# PDF 解析（llama-index-readers-file 的 PyMuPDFReader 依赖 fitz/pymupdf）
+pymupdf==1.28.2
+
+# MongoDB docstore（全部节点全文与父子关系）
+llama-index-storage-docstore-mongodb==0.6.0
+pymongo==4.18.1
+

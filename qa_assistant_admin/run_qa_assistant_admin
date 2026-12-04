@@ -1,0 +1,9 @@
+#!/bin/bash
+echo "QA Assistant Admin Starting... "
+
+uv sync
+
+nohup uv run uvicorn admin_app:app --workers 1 --host 0.0.0.0 --port 8870 >> qa_assistant_admin.log 2>&1 &
+
+# 调试运行
+# uv run uvicorn admin_app:app --host 0.0.0.0 --port 8870
