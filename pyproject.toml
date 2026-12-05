@@ -1,0 +1,43 @@
+[project]
+name = "qa_assistant"
+version = "1.1.0"
+description = "qa_assistant 是一个企业内部问答助手"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi==0.115.12",
+    "uvicorn[standard]==0.34.2",
+    "jinja2==3.1.6",
+    "python-multipart==0.0.20",
+    "itsdangerous==2.2.0",
+    "llama-index-core==0.14.24",
+    "llama-index-vector-stores-milvus==1.2.0",
+    "llama-index-llms-openai<0.8",
+    # "mineru[core]==2.7.0",
+    "minio==7.2.20",
+    "openai==2.11.0",
+    "pycryptodome==3.23.0",
+    "pymilvus==2.6.7",
+    "python-dotenv==1.2.1",
+    "requests==2.32.5",
+    "llama-index-readers-file>=0.7.0",
+    "python-docx>=1.2.0",
+    "llama-index-llms-openai-like>=0.8.0",
+    "llama-index-embeddings-openai>=0.7.0",
+    "pymupdf>=1.28.2",
+    "llama-index-storage-docstore-mongodb>=0.6.0",
+    # kvstore-mongodb 由 docstore-mongodb 强制依赖（版本被约束在 0.4.x），
+    # 显式声明反而会与其版本区间冲突，故不列出。
+    "llama-index-storage-chat-store-mongo>=0.5.0",
+]
+
+
+[tool.uv]
+# 使用 copy 模式安装依赖，避免硬链接引发安全策略拦截（CWE-59）
+# 任何环境克隆项目后 uv sync 都会自动使用此模式
+link-mode = "copy"
+
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
