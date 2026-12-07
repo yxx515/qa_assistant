@@ -658,6 +658,7 @@ class RAGService:
 
             logger.info(f"✅ 查询完成，检索到 {len(source_documents)} 个相关文档")
             logger.info(f"📄 答案长度: {len(answer)} 字符")
+            logger.info(f"📝 答案内容: {answer}")
             logger.info(f"💰 Token使用: 输入{prompt_tokens}, 输出{completion_tokens}, 总计{total_tokens}")
 
             # 处理源文档信息

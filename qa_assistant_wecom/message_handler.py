@@ -426,15 +426,20 @@ class MessageHandler:
                 # 记录参考文档
                 if response.source_documents:
                     logger.info(f"📚 参考文档: {[doc.doc_name for doc in response.source_documents]}")
-                
-                return response.content
+
+                reply = response.content
             else:
                 logger.error(f"RAG查询失败: {response.error_message}")
-                return "抱歉，我暂时无法理解您的问题，请稍后再试或联系人工。"
+                reply = "抱歉，我暂时无法理解您的问题，请稍后再试或联系人工。"
+
+            logger.info(f"💬 智能回复内容: {reply}")
+            return reply
 
         except Exception as e:
             logger.error(f"智能回复处理异常: {e}")
-            return "抱歉，我暂时无法理解您的问题，请稍后再试或联系人工。"
+            reply = "抱歉，我暂时无法理解您的问题，请稍后再试或联系人工。"
+            logger.info(f"💬 智能回复内容（异常降级）: {reply}")
+            return reply
     
     
     def send_reply(self, external_userid: str, open_kfid: str, content: str) -> bool:
@@ -444,6 +449,8 @@ class MessageHandler:
             if len(content) > Config.MAX_REPLY_LENGTH:
                 content = content[:Config.MAX_REPLY_LENGTH-10] + "...(内容过长已截断)"
             
+            logger.info(f"💬 实际发送回复内容 - 用户: {external_userid}: {content}")
+
             result = wecom_api.send_text_message(external_userid, open_kfid, content)
             if result:
                 logger.info(f"发送回复成功 - 用户: {external_userid}")
